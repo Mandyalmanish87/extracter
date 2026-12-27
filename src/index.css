@@ -1,0 +1,113 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@layer base {
+  :root {
+    --accent: #aa88ff;
+    --text: #dddddd;
+    --muted: #8a8a8a;
+    --chip: #1c1c1c;
+    --line: #2a2a2a;
+    --bg: #000000;
+    --surface: #0a0a0a;
+    --surface-2: #121212;
+    --border: #2a2a2a;
+  }
+
+  * {
+    border-color: var(--line);
+  }
+
+  html,
+  body {
+    height: 100%;
+    width: 100%;
+    background-color: #000;
+    color: var(--text);
+    font-family: "SF Mono", "Menlo", "Consolas", "Liberation Mono", monospace;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Subtle dark scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #000;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a2a2a;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3f3f3f;
+  }
+}
+
+.font-mono-ui {
+  font-family: "SF Mono", "Menlo", "Consolas", "Liberation Mono", monospace;
+  text-transform: uppercase;
+  font-size: 13px;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+}
+
+.font-editorial {
+  font-family: "SF Mono", "Menlo", "Consolas", "Liberation Mono", monospace;
+  letter-spacing: 0.02em;
+}
+
+.blend-plus {
+  mix-blend-mode: plus-lighter;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.katex {
+  color: #eceee9;
+  font-size: 1.02em;
+}
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.4rem 0;
+  margin: 0;
+}
+
+/* Minimal highlight.js theme matching pure black + lavender (#aa88ff) palette */
+.hljs {
+  color: #dddddd;
+  background: transparent;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-title.function_ {
+  color: #aa88ff;
+}
+.hljs-string,
+.hljs-attr,
+.hljs-symbol {
+  color: #9ae6b4;
+}
+.hljs-number,
+.hljs-literal,
+.hljs-variable {
+  color: #f6ad55;
+}
+.hljs-comment,
+.hljs-quote {
+  color: #6b6b6b;
+  font-style: italic;
+}
+.hljs-type,
+.hljs-built_in,
+.hljs-title.class_ {
+  color: #90cdf4;
+}

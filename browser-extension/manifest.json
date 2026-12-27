@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "EXTRACTER — Shared ChatGPT Capture",
+  "version": "1.0.0",
+  "description": "Explicit, user-triggered capture of publicly shared ChatGPT conversations into the EXTRACTER publishing app (PDF, DOCX, HTML, Markdown).",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/share/*",
+    "https://chat.openai.com/share/*",
+    "https://extracter-mu.vercel.app/*",
+    "http://127.0.0.1:5173/*",
+    "http://localhost:5173/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "EXTRACTER — Capture Shared Conversation",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://extracter-mu.vercel.app/*",
+        "http://127.0.0.1:5173/*",
+        "http://localhost:5173/*"
+      ],
+      "js": ["content-extracter.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

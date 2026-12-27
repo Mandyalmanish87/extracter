@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>EXTRACTER</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="badge">E</span>
+      <div>
+        <div class="title">EXTRACTER</div>
+        <div class="sub">Shared Conversation Capture</div>
+      </div>
+    </header>
+
+    <div id="statusBox" class="status">Checking active tab…</div>
+
+    <button id="captureBtn" disabled>Capture This Conversation</button>
+
+    <div id="resultBox" class="result hidden"></div>
+
+    <div id="diagWrap" class="diag-wrap hidden">
+      <div class="diag-head">
+        <span>Safe Page Diagnostics</span>
+        <button id="copyDiagBtn" class="link-btn" type="button">Copy JSON</button>
+      </div>
+      <pre id="diagPre" class="diag-pre"></pre>
+    </div>
+
+    <footer>
+      Explicit click only · Opens <code>extracter-mu.vercel.app</code>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
