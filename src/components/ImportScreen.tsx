@@ -316,15 +316,35 @@ export function ImportScreen({ extState, extVersion, onImported, onLoadSynthetic
         </div>
 
         {showInstallHelp && (
-          <div className="mt-3 space-y-2 rounded-lg border border-[#2a2a2a] bg-[#0f1113] p-4 text-xs leading-relaxed text-[#c3c9c2]">
-            <div className="font-semibold text-[#eceee9]">
-              Load the EXTRACTER Manifest V3 Chrome Extension
+          <div className="mt-3 space-y-3 rounded-lg border border-[#2a2a2a] bg-[#0f1113] p-4 text-xs leading-relaxed text-[#c3c9c2]">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="font-semibold text-[#eceee9]">
+                Install the EXTRACTER Chrome Extension (Manifest V3)
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <a
+                  href="/downloads/extracter-chrome-extension-v1.0.0.zip"
+                  download="extracter-chrome-extension-v1.0.0.zip"
+                  className="inline-flex items-center gap-1.5 rounded-md bg-[#aa88ff] px-3 py-1.5 text-[11px] font-semibold text-[#000000] transition hover:bg-[#bb9fff]"
+                >
+                  Download Extension (.zip)
+                </a>
+                <a
+                  href="https://github.com/Mandyalmanish87/extracter/releases/tag/v1.0.0"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-[#2a2a2a] bg-[#181b1e] px-3 py-1.5 text-[11px] font-medium text-[#eceee9] transition hover:border-[#aa88ff]/60"
+                >
+                  GitHub Release
+                </a>
+              </div>
             </div>
             <ol className="list-decimal space-y-1 pl-5">
+              <li>Download and unzip <code className="text-[#aa88ff]">extracter-chrome-extension-v1.0.0.zip</code>.</li>
               <li>Open <code className="text-[#aa88ff]">chrome://extensions</code> in Chrome.</li>
               <li>Enable <strong>Developer mode</strong> (top-right toggle).</li>
-              <li>Click <strong>Load unpacked</strong> and select the folder: <code className="text-[#aa88ff]">c:\Users\mandy\Downloads\extracter\browser-extension</code></li>
-              <li>Open your public <code className="text-[#dce2dc]">https://chatgpt.com/share/...</code> link in Chrome and wait for it to finish rendering.</li>
+              <li>Click <strong>Load unpacked</strong> and select the unzipped folder (containing <code className="text-[#dce2dc]">manifest.json</code>).</li>
+              <li>Open any public <code className="text-[#dce2dc]">https://chatgpt.com/share/...</code> link in Chrome and wait for it to finish rendering.</li>
               <li>Click the <strong>EXTRACTER</strong> toolbar icon and press <strong>Capture This Conversation</strong>.</li>
             </ol>
           </div>
