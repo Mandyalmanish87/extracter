@@ -7,11 +7,7 @@
  * successful UCR import via EXTRACTER_CAPTURE_ACK (ok: true).
  */
 
-const EXTRACTER_ORIGINS = [
-  'https://extracter-mu.vercel.app',
-  'http://127.0.0.1:5173',
-  'http://localhost:5173',
-];
+const PRODUCTION_ORIGIN = 'https://extracter-mu.vercel.app';
 const SUPPORTED_SHARE_RE = /^https:\/\/(www\.)?(chatgpt\.com|chat\.openai\.com)\/share\/[a-zA-Z0-9\-_]{8,}/i;
 
 async function updateTransferStatus(patch) {
@@ -128,10 +124,10 @@ async function handleCaptureRequest(tabId) {
     capturedMessages: outcome.payload.messages.length,
   });
 
-  // Find or open the local EXTRACTER app tab
+  // Always target the deployed Vercel EXTRACTER app (never hijack an old localhost tab)
   const tabs = await chrome.tabs.query({});
   const extracterTab = tabs.find(
-    (t) => typeof t.url === 'string' && EXTRACTER_ORIGINS.some((origin) => t.url.startsWith(origin))
+    (t) => typeof t.url === 'string' && t.url.startsWith(PRODUCTION_ORIGIN)
   );
 
   let delivered = false;
@@ -149,7 +145,7 @@ async function handleCaptureRequest(tabId) {
       await chrome.tabs.reload(extracterTab.id);
     }
   } else {
-    await chrome.tabs.create({ url: `${EXTRACTER_ORIGINS[0]}/` });
+    await chrome.tabs.create({ url: `${PRODUCTION_ORIGIN}/` });
   }
 
   return {
